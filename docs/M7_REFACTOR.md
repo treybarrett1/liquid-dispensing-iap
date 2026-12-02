@@ -115,7 +115,7 @@ The saved diffs deliberately end at the tested revision, so they do not recursiv
 
 [Capture script](m7/capture-tests.mjs) runs the requested commands without editing tests, captures stdout/stderr separately, and returns nonzero if any command fails or an input changes. It requires Node 24, refuses to overwrite existing logs, and checks that runtime/test inputs match HEAD before execution. To reproduce, use clean checkouts of the pinned revisions, copy this evidence script into each checkout, and run `node docs/m7/capture-tests.mjs before` or `after` with fresh output paths (archive existing logs first).
 
-[Verification script](m7/verify-evidence.mjs) checks the saved logs, test counts and names, input hashes, unchanged tests and build configuration, current runtime equivalence, and saved diffs. Run it from the repository root with `node docs/m7/verify-evidence.mjs`; it refreshes only `verification.txt` and returns nonzero on disagreement.
+[Verification script](m7/verify-evidence.mjs) checks the saved logs, test counts and names, input hashes, unchanged tests and build configuration, current runtime equivalence, and saved diffs. To reproduce the historical M7 check, use a separate checkout of M7 evidence commit `1d69251`. From that checkout’s repository root run `node docs/m7/verify-evidence.mjs`; it refreshes only `verification.txt` and returns nonzero on disagreement.
 
 ## Rubric / requested-evidence checklist
 

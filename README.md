@@ -24,6 +24,12 @@ npm run test:e2e
 
 The build bundles the production server/browser JavaScript and copies page/styles into `dist/`. End-to-end tests launch that built server, use a browser, independently query a temporary SQLite file, terminate/restart the process, and capture evidence. See the [M5 submission guide](docs/M5_SUBMISSION.md) and [ADR-002](docs/adr/ADR-002-desktop-storage-slice.md).
 
+## Current implementation and milestone evidence
+
+The public desktop application demonstrates durable run history, input validation, and restart recovery. M7 extracts shared volume validation and records before-and-after test evidence. M8 adds HTTP and SQLite request traces and a troubleshooting procedure for a pending-run conflict. [M7 evidence](docs/M7_REFACTOR.md) · [M8 runbook](docs/m8/RUNBOOK.md)
+
+The separate CrowPanel application implements timed dispensing, fill acceptance and rejection, three ten-second cleaning runs on a drug change, and pump-first shutdown. Its flow-calibration screen carries the measured mL and original empty-bottle weight into the liquid reference for the same collection. The verified USB installation and firmware regression evidence are recorded with the private app revision for collaborators with access. [CrowPanel implementation and validation](https://github.com/treybarrett1/liquid-dispensing-app/blob/13efd949f0d817192019576d6ac652a3b850e851/docs/VALIDATION.md)
+
 ## Concept brief
 
 This Individual App Project (IAP) will provide the touchscreen interface and embedded control logic for the liquid-dispensing system being developed in EECE 4991 Junior Design. Running on the ELECROW ESP32-S3 display board, the application will accept a target volume in milliliters, read the bottle-detection and load-cell sensors, operate the pump through its motor driver, show dispensing progress, and handle stop, cancel, and fault conditions. After dispensing, the user will confirm the fill or request small manual additions, with each completed tap requesting one bounded addition rather than continuous dispensing when held. The app will record outcomes and manual additions to support later calibration work. The individual software scope includes the screens, sensor processing, dispensing sequence, and pump-control logic; hardware selection, wiring, and mechanical assembly are part of the broader Junior Design system. The current repository provides an initial calculation and validation module with automated tests; the embedded interface, sensor drivers, and pump control are planned work.
@@ -47,7 +53,7 @@ Current calculation prototype and verified desktop toolchain:
 - Version control and hosting: Git and GitHub
 - AI coding tool: OpenAI Codex
 
-The JavaScript code runs on the development computer. M5 adds an HTTP service, SQLite persistence, browser interface, integration tests, and browser/restart tests alongside the calculator. The repository also contains the C++ installation check in `tools/esp32-check`. Physical firmware integration remains planned; this desktop slice does not validate the display, sensors, driver, or pump.
+The JavaScript code runs on the development computer. M5 adds an HTTP service, SQLite persistence, browser interface, integration tests, and browser/restart tests alongside the calculator. The repository also contains the C++ installation check in `tools/esp32-check`. Hardware integration and firmware evidence are maintained in the companion CrowPanel application linked above.
 
 ## Selected hardware
 

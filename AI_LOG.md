@@ -1,5 +1,11 @@
 # AI Prompt-and-Diff Log
 
+## 2026-12-01 — Reconcile the published coursework and CrowPanel app
+
+The operator requested updates to both repositories according to their respective requirements. Codex brought the existing M7 refactor and M8 observability commits into the main branch and linked their evidence in the README. The README identifies the corresponding private firmware revision and the flow-to-liquid-reference workflow. The public implementation remains the desktop HTTP and SQLite coursework.
+
+Local verification used Node 24 and the committed dependency lock. The production build, 23 Vitest cases, 27 M6 acceptance and unit tests, and two Playwright browser tests passed. The historical M7 evidence verifier also passed on the M7 evidence revision.
+
 ## 2026-10-01 - M5 walking skeleton and CI evidence
 
 **Input:** Three user-supplied IAP M5 screenshots requiring a real request-to-storage slice, successful CI build/test run, working screenshots, repository URL, and prompt-and-diff log.
